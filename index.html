@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Cards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #050505; /* Fondo muy oscuro */
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        /* --- LA MAGIA DE LA TARJETA --- */
+        .electric-card {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            background: #111; /* Fondo base de la tarjeta si falla el efecto */
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Importante para cortar el brillo que sobra */
+            transition: 0.5s;
+        }
+
+        /* Hover: Levantar un poco la tarjeta */
+        .electric-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* --- EL "CABLE" DE ENERGÍA (Pseudo-elemento rotando) --- */
+        .electric-card::before {
+            content: '';
+            position: absolute;
+            width: 150%; /* Más grande que la tarjeta para cubrir las esquinas al girar */
+            height: 150%;
+            /* El degradado cónico crea el efecto de "haz de luz" */
+            background: conic-gradient(transparent, transparent, transparent, var(--color-energia));
+            animation: rotar 4s linear infinite; /* La animación de giro */
+        }
+
+        /* Un segundo brillo para darle más potencia (opcional) */
+        .electric-card::after {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, transparent, transparent, var(--color-energia));
+            animation: rotar 4s linear infinite;
+            animation-delay: -2s; /* Desfase para que parezca continuo */
+        }
+
+        /* --- EL CONTENIDO NEGRO ENCIMA (Tapa el centro) --- */
+        .card-content {
+            position: absolute;
+            inset: 3px; /* Esto define el GROSOR del borde (3px) */
+            background: #101010; /* Color real del fondo de la tarjeta */
+            border-radius: 18px; /* Un poco menos que el padre */
+            z-index: 10; /* Encima del brillo */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* --- TEXTOS Y DECORACIÓN --- */
+        .card-content h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--color-energia); /* Texto brilla con su color */
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .tag {
+            border: 1px solid var(--color-energia);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: var(--color-energia);
+            margin-bottom: 30px;
+            box-shadow: 0 0 10px var(--color-energia);
+        }
+
+        /* --- ANIMACIÓN --- */
+        @keyframes rotar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- VARIABLES DE COLOR --- */
+        .cyan { --color-energia: #00f2ff; }   /* Electricidad Pura */
+        .green { --color-energia: #00ff41; }  /* Energía Renovable */
+        .purple { --color-energia: #bc13fe; } /* Alta Tensión / Futuro */
+
+    </style>
+</head>
+<body>
+
+    <div class="electric-card green">
+        <div class="card-content">
+            <span class="tag">ECO POWER</span>
+            <h2>Verdant</h2>
+            <p>Soluciones fotovoltaicas y energía limpia para reducir tu huella de carbono industrial.</p>
+        </div>
+    </div>
+
+    <div class="electric-card cyan">
+        <div class="card-content">
+            <span class="tag">HIGH VOLTAGE</span>
+            <h2>Ocean Pulse</h2>
+            <p>Estabilidad de flujo eléctrico constante. Mantenimiento de redes de media tensión.</p>
+        </div>
+    </div>
+
+    <div class="electric-card purple">
+        <div class="card-content">
+            <span class="tag">MYSTICAL</span>
+            <h2>Neon Dream</h2>
+            <p>Automatización inteligente y domótica avanzada para el control total de tu energía.</p>
+        </div>
+    </div>
+
+</body>
+</html>
